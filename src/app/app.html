@@ -1,2 +1,28 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <div *ngFor="let user of fields;">
+      <div *ngIf="user.type === 'text'">
+        <label>{{user.label}}</label>
+      <input type="text" [formControlName]="user.name">
+      </div>
+         <div *ngIf="user.type === 'number'">
+                    <label>{{user.label}}</label>
 
-<router-outlet />
+      <input type="text" [formControlName]="user.name">
+      </div>
+         <div *ngIf="user.type === 'dropdown'">
+                    <label>{{user.label}}</label>
+
+      <select [formControlName]="user.name">
+        <option value="">select</option>
+        <option *ngFor="let drop of user.options">{{drop.label}}</option>
+      </select>
+      </div>
+         <div *ngIf="user.type === 'checkbox'">
+                    <label>{{user.label}}</label>
+
+      <input type="checkbox" [formControlName]="user.name">
+      </div>
+    </div>
+
+    <button type="submit"></button>
+</form>
